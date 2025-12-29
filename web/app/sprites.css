@@ -1,0 +1,637 @@
+/* ============================================================================
+   BESTIARY ARENA STYLE - CSS SYSTEM
+   Copiado do CSS original do Bestiary Arena
+   ============================================================================ */
+
+/* ============================================================================
+   SPRITE BASE
+   ============================================================================ */
+
+.sprite img {
+  max-width: unset;
+  image-rendering: pixelated;
+}
+
+/* Item sprites */
+.sprite.item {
+  width: calc(var(--width) * var(--zoomFactor));
+  height: calc(var(--height) * var(--zoomFactor));
+}
+
+.sprite.item img {
+  width: calc(var(--sWidth) * var(--zoomFactor));
+  height: calc(var(--sHeight) * var(--zoomFactor));
+}
+
+/* Effect sprites */
+.sprite.effect {
+  width: calc(var(--width) * var(--zoomFactor));
+  height: calc(var(--height) * var(--zoomFactor));
+}
+
+.sprite.effect img {
+  width: calc(var(--sWidth) * var(--zoomFactor));
+  height: calc(var(--sHeight) * var(--zoomFactor));
+}
+
+/* ============================================================================
+   VIEWPORT
+   ============================================================================ */
+
+.viewport {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================================
+   OUTFIT SPRITES
+   ============================================================================ */
+
+.outfit {
+  width: calc(var(--size) * var(--zoomFactor));
+  height: calc(var(--size) * var(--zoomFactor));
+}
+
+.sprite.outfit img {
+  width: calc(var(--sWidth) * var(--zoomFactor));
+  height: calc(var(--sHeight) * var(--zoomFactor));
+}
+
+/* Direction offsets - spritesheet is 4 directions horizontal */
+.outfit.east .actor {
+  translate: calc((var(--size) * var(--zoomFactor)) * -1);
+}
+
+.outfit.south .actor {
+  translate: calc((var(--size) * var(--zoomFactor)) * -2);
+}
+
+.outfit.west .actor {
+  translate: calc((var(--size) * var(--zoomFactor)) * -3);
+}
+
+/* ============================================================================
+   SPRITESHEET CROPPING - Bestiary Arena system
+   ============================================================================ */
+
+.spritesheet[data-cropped="true"] {
+  translate: calc(var(--cropX) * (var(--width, 32px) * var(--zoomFactor)) * -1) calc(var(--cropY) * (var(--height, 32px) * var(--zoomFactor)) * -1);
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes homogeneous-transition {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* ============================================================================
+   SIZE SCALED SPRITE
+   ============================================================================ */
+
+.size-scaled-sprite {
+  width: calc(32px * var(--zoomFactor));
+  height: calc(64px * var(--zoomFactor));
+}
+
+/* ============================================================================
+   CHECKERED BACKGROUND (Tibia style gray)
+   ============================================================================ */
+
+.checkered {
+  background-color: #505050;
+}
+
+.w-full-even-down {
+  min-height: 100vh;
+}
+
+/* ============================================================================
+   FRAME STYLES - Tibia UI
+   ============================================================================ */
+
+.frame-1 {
+  border: 2px solid;
+  border-color: #5c5347 #2a2621 #2a2621 #5c5347;
+}
+
+.frame-pressed-1 {
+  border: 2px solid;
+  border-color: #2a2621 #5c5347 #5c5347 #2a2621;
+}
+
+.frame-1-green {
+  border: 2px solid;
+  border-color: #4a7c4e #1e3520 #1e3520 #4a7c4e;
+}
+
+.frame-pressed-1-green {
+  border: 2px solid;
+  border-color: #1e3520 #4a7c4e #4a7c4e #1e3520;
+}
+
+.frame-1-blue {
+  border: 2px solid;
+  border-color: #4a5c7c #1e2535 #1e2535 #4a5c7c;
+}
+
+.frame-pressed-1-blue {
+  border: 2px solid;
+  border-color: #1e2535 #4a5c7c #4a5c7c #1e2535;
+}
+
+.frame-4 {
+  border: 4px solid;
+  border-color: #5c5347 #2a2621 #2a2621 #5c5347;
+  border-radius: 2px;
+}
+
+/* ============================================================================
+   SURFACE COLORS
+   ============================================================================ */
+
+.surface-regular {
+  background-color: #3d3831;
+}
+
+.surface-dark {
+  background-color: #2a2621;
+}
+
+.surface-darker {
+  background-color: #1a1815;
+}
+
+.surface-green {
+  background-color: #2d5a31;
+}
+
+.surface-blue {
+  background-color: #2d3d5a;
+}
+
+/* ============================================================================
+   PIXEL FONTS
+   ============================================================================ */
+
+.pixel-font-14 {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.pixel-font-16 {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.pixel-font-32 {
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+/* ============================================================================
+   FONT OUTLINED FILL - Tibia text style
+   ============================================================================ */
+
+.font-outlined-fill {
+  color: white;
+  text-shadow: 
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0px -1px 0 #000,
+     0px  1px 0 #000,
+    -1px  0px 0 #000,
+     1px  0px 0 #000;
+}
+
+/* ============================================================================
+   TEXT COLORS
+   ============================================================================ */
+
+.text-whiteRegular {
+  color: #c0c0c0;
+}
+
+.text-whiteBrightest {
+  color: #ffffff;
+}
+
+.text-whiteDark {
+  color: #808080;
+}
+
+.text-villain {
+  color: #ff6666;
+}
+
+.text-hero {
+  color: #66ff66;
+}
+
+/* ============================================================================
+   RESPONSIVE ZOOM FACTOR
+   ============================================================================ */
+
+.responsive-zoom-factor {
+  --zoomFactor: 2;
+}
+
+@media (max-width: 1024px) {
+  .responsive-zoom-factor {
+    --zoomFactor: 1.5;
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-zoom-factor {
+    --zoomFactor: 1;
+  }
+}
+
+/* ============================================================================
+   ITEM SPRITE DEFINITIONS - Ground tiles 351-393
+   Cada sprite tem suas próprias dimensões de spritesheet
+   ============================================================================ */
+
+/* Grass tiles - 4x4 spritesheet (128x128) */
+.item.id-351 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 128px; }
+.item.id-351 .spritesheet { content: url(/assets/ITEM/351.png); }
+
+.item.id-352 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 128px; }
+.item.id-352 .spritesheet { content: url(/assets/ITEM/352.png); }
+
+.item.id-353 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 128px; }
+.item.id-353 .spritesheet { content: url(/assets/ITEM/353.png); }
+
+.item.id-354 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 128px; }
+.item.id-354 .spritesheet { content: url(/assets/ITEM/354.png); }
+
+.item.id-355 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 128px; }
+.item.id-355 .spritesheet { content: url(/assets/ITEM/355.png); }
+
+/* Stone tiles - single sprite */
+.item.id-356 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 32px; }
+.item.id-356 .spritesheet { content: url(/assets/ITEM/356.png); }
+
+.item.id-357 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-357 .spritesheet { content: url(/assets/ITEM/357.png); }
+
+.item.id-358 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 128px; }
+.item.id-358 .spritesheet { content: url(/assets/ITEM/358.png); }
+
+/* Wood/dirt tiles */
+.item.id-362 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-362 .spritesheet { content: url(/assets/ITEM/362.png); }
+
+/* Path tiles */
+/* Path tiles - 128x32 (4 variations horizontal) */
+.item.id-373 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 32px; }
+.item.id-373 .spritesheet { content: url(/assets/ITEM/373.png); }
+
+.item.id-374 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-374 .spritesheet { content: url(/assets/ITEM/374.png); }
+
+.item.id-376 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-376 .spritesheet { content: url(/assets/ITEM/376.png); }
+
+.item.id-379 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-379 .spritesheet { content: url(/assets/ITEM/379.png); }
+
+.item.id-380 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-380 .spritesheet { content: url(/assets/ITEM/380.png); }
+
+.item.id-382 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-382 .spritesheet { content: url(/assets/ITEM/382.png); }
+
+.item.id-384 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-384 .spritesheet { content: url(/assets/ITEM/384.png); }
+
+/* Water tile - 32x448 (14 frames x 32px) */
+.item.id-4614 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4614 .spritesheet { 
+  content: url(/assets/ITEM/4614.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+/* Water alternative - 32x448 */
+.item.id-12706 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-12706 .spritesheet { 
+  content: url(/assets/ITEM/12706.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+/* Default for items without specific definition */
+.sprite.item {
+  --width: 32px;
+  --height: 32px;
+  --sWidth: 32px;
+  --sHeight: 32px;
+}
+
+/* ============================================================================
+   DECORATION ITEMS
+   ============================================================================ */
+
+/* Pipes/sewers - ANIMATED */
+/* 4633: 96x448 - 3 wide x 14 frames */
+.item.id-4633 { --width: 32px; --height: 32px; --sWidth: 96px; --sHeight: 448px; }
+.item.id-4633 .spritesheet { 
+  content: url(/assets/ITEM/4633.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+/* 4634: 32x1344 - 1 wide x 42 frames */
+.item.id-4634 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 1344px; }
+.item.id-4634 .spritesheet { 
+  content: url(/assets/ITEM/4634.png);
+  animation: homogeneous-transition 4.2s steps(42) infinite;
+}
+
+/* 4635: 96x448 - 3 wide x 14 frames */
+.item.id-4635 { --width: 32px; --height: 32px; --sWidth: 96px; --sHeight: 448px; }
+.item.id-4635 .spritesheet { 
+  content: url(/assets/ITEM/4635.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+/* 4636: 32x1344 - 1 wide x 42 frames */
+.item.id-4636 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 1344px; }
+.item.id-4636 .spritesheet { 
+  content: url(/assets/ITEM/4636.png);
+  animation: homogeneous-transition 4.2s steps(42) infinite;
+}
+
+/* 4637-4644: 32x448 - 1 wide x 14 frames */
+.item.id-4637 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4637 .spritesheet { 
+  content: url(/assets/ITEM/4637.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4638 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4638 .spritesheet { 
+  content: url(/assets/ITEM/4638.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4639 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4639 .spritesheet { 
+  content: url(/assets/ITEM/4639.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4640 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4640 .spritesheet { 
+  content: url(/assets/ITEM/4640.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4641 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4641 .spritesheet { 
+  content: url(/assets/ITEM/4641.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4642 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4642 .spritesheet { 
+  content: url(/assets/ITEM/4642.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4643 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4643 .spritesheet { 
+  content: url(/assets/ITEM/4643.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+.item.id-4644 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 448px; }
+.item.id-4644 .spritesheet { 
+  content: url(/assets/ITEM/4644.png);
+  animation: homogeneous-transition 1.4s steps(14) infinite;
+}
+
+/* Rocks/bones */
+.item.id-3994 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-3994 .spritesheet { content: url(/assets/ITEM/3994.png); }
+
+.item.id-3995 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-3995 .spritesheet { content: url(/assets/ITEM/3995.png); }
+
+.item.id-3996 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-3996 .spritesheet { content: url(/assets/ITEM/3996.png); }
+
+/* Mushrooms */
+.item.id-2473 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2473 .spritesheet { content: url(/assets/ITEM/2473.png); }
+
+.item.id-2523 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2523 .spritesheet { content: url(/assets/ITEM/2523.png); }
+
+.item.id-2524 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2524 .spritesheet { content: url(/assets/ITEM/2524.png); }
+
+/* Stairs */
+.item.id-5770 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5770 .spritesheet { content: url(/assets/ITEM/5770.png); }
+
+/* Bones */
+.item.id-2926 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2926 .spritesheet { content: url(/assets/ITEM/2926.png); }
+
+/* Torch */
+.item.id-5557 { --width: 32px; --height: 32px; --sWidth: 128px; --sHeight: 32px; }
+.item.id-5557 .spritesheet { content: url(/assets/ITEM/5557.png); }
+
+/* More floor tiles */
+.item.id-5715 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5715 .spritesheet { content: url(/assets/ITEM/5715.png); }
+
+.item.id-5717 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5717 .spritesheet { content: url(/assets/ITEM/5717.png); }
+
+.item.id-5719 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5719 .spritesheet { content: url(/assets/ITEM/5719.png); }
+
+.item.id-5721 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5721 .spritesheet { content: url(/assets/ITEM/5721.png); }
+
+.item.id-5726 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5726 .spritesheet { content: url(/assets/ITEM/5726.png); }
+
+/* Slime/liquid */
+.item.id-5640 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5640 .spritesheet { content: url(/assets/ITEM/5640.png); }
+
+.item.id-5642 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-5642 .spritesheet { content: url(/assets/ITEM/5642.png); }
+
+/* Furniture */
+.item.id-1792 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-1792 .spritesheet { content: url(/assets/ITEM/1792.png); }
+
+.item.id-1793 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-1793 .spritesheet { content: url(/assets/ITEM/1793.png); }
+
+.item.id-1878 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-1878 .spritesheet { content: url(/assets/ITEM/1878.png); }
+
+.item.id-1948 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-1948 .spritesheet { content: url(/assets/ITEM/1948.png); }
+
+.item.id-2113 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2113 .spritesheet { content: url(/assets/ITEM/2113.png); }
+
+.item.id-2471 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2471 .spritesheet { content: url(/assets/ITEM/2471.png); }
+
+.item.id-2773 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-2773 .spritesheet { content: url(/assets/ITEM/2773.png); }
+
+.item.id-3607 { --width: 32px; --height: 32px; --sWidth: 32px; --sHeight: 32px; }
+.item.id-3607 .spritesheet { content: url(/assets/ITEM/3607.png); }
+
+/* ============================================================================
+   OUTFIT SPRITE DEFINITIONS
+   ============================================================================ */
+
+/* Rat - outfit 21 */
+.outfit.id-21 { --size: 64px; }
+.outfit.id-21.idle { --sWidth: 256px; --sHeight: 64px; }
+.outfit.id-21.idle .spritesheet { content: url(/assets/OUTFIT/21-idle.png); }
+.outfit.id-21.moving { --sWidth: 256px; --sHeight: 512px; }
+.outfit.id-21.moving .spritesheet { 
+  content: url(/assets/OUTFIT/21-moving.png);
+  animation: homogeneous-transition 2.4s steps(8) infinite;
+}
+
+/* Paladin - outfit 64 (special case - 32x64) */
+.outfit.id-64 { 
+  width: calc(32px * var(--zoomFactor)); 
+  height: calc(64px * var(--zoomFactor)); 
+}
+.outfit.id-64.idle { --sWidth: 128px; --sHeight: 64px; }
+.outfit.id-64.idle .spritesheet { content: url(/assets/OUTFIT/64-idle.png); }
+.outfit.id-64.moving { --sWidth: 128px; --sHeight: 512px; }
+.outfit.id-64.moving .spritesheet { 
+  content: url(/assets/OUTFIT/64-moving.png);
+  animation: homogeneous-transition 2.4s steps(8) infinite;
+}
+
+/* Direction offsets for id-64 (32px wide) */
+.outfit.east.id-64 .actor { translate: calc(-32px * var(--zoomFactor)); }
+.outfit.south.id-64 .actor { translate: calc(-64px * var(--zoomFactor)); }
+.outfit.west.id-64 .actor { translate: calc(-96px * var(--zoomFactor)); }
+
+/* Knight custom - outfit 500001 (128px per direction, so sprite is 128x64 visible) */
+.outfit.id-500001 { 
+  --size: 64px;
+  width: calc(128px * var(--zoomFactor));
+  height: calc(64px * var(--zoomFactor));
+}
+.outfit.id-500001.idle { --sWidth: 512px; --sHeight: 64px; }
+.outfit.id-500001.idle .spritesheet { content: url(/assets/OUTFIT/500001-idle.png); }
+.outfit.id-500001.moving { --sWidth: 512px; --sHeight: 512px; }
+.outfit.id-500001.moving .spritesheet { 
+  content: url(/assets/OUTFIT/500001-moving.png);
+  animation: homogeneous-transition 2.4s steps(8) infinite;
+}
+
+/* Direction offsets for id-500001 (128px wide) */
+.outfit.north.id-500001 .actor { translate: 0; }
+.outfit.east.id-500001 .actor { translate: calc(-128px * var(--zoomFactor)); }
+.outfit.south.id-500001 .actor { translate: calc(-256px * var(--zoomFactor)); }
+.outfit.west.id-500001 .actor { translate: calc(-384px * var(--zoomFactor)); }
+
+/* Default outfit size */
+.sprite.outfit {
+  --size: 64px;
+  --sWidth: 256px;
+  --sHeight: 64px;
+}
+
+/* ============================================================================
+   EFFECT SPRITES
+   ============================================================================ */
+
+.effect.id-3 { --width: 64px; --height: 64px; --sWidth: 64px; --sHeight: 512px; }
+.effect.id-3 .spritesheet { 
+  content: url(/assets/EFFECT/3.png);
+  animation: homogeneous-transition 0.6s steps(8) forwards;
+}
+
+/* ============================================================================
+   PIXELATED HELPER
+   ============================================================================ */
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+
+/* Focus style */
+.focus-style-visible:focus-visible {
+  outline: 2px solid #a0a0ff;
+  outline-offset: 2px;
+}
+
+/* Z-index layers */
+.z-1 { z-index: 1; }
+.z-2 { z-index: 2; }
+.-z-1 { z-index: -1; }
+
+/* ============================================================================
+   HP BAR
+   ============================================================================ */
+
+.hp-bar-green { background: #60c060; }
+.hp-bar-yellow { background: #c0c060; }
+.hp-bar-red { background: #ff6666; }
+
+/* ============================================================================
+   SCROLLBAR STYLING
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2a2621;
+  border: 2px solid;
+  border-color: #2a2621 #5c5347 #5c5347 #2a2621;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5c5347;
+  border: 2px solid;
+  border-color: #5c5347 #2a2621 #2a2621 #5c5347;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6c6357;
+}
+
+/* ============================================================================
+   BUTTON HOVER EFFECTS
+   ============================================================================ */
+
+button:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+button:not(:disabled):active {
+  filter: brightness(0.9);
+}
